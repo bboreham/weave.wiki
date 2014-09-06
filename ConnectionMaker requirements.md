@@ -39,7 +39,12 @@ and P3 at A4, and we have established a connection to P1 at A1, then
 we'd attempt to connect to A2, A3 and A4, and don't care at which of
 these addresses we find P2 and P3. With C1 we'd attempt to connect to
 A3 and A4 only, and check that if we do succeed then the connected
-peer is indeed P2 and P3, respectively.
+peer is indeed P2 and P3, respectively. There are a couple of complicatinos though...
+
+- What should happen when A3=A4? With S4, we should only attempt to establish one connection. Presumably we should be happy to find P2 or P3 at the other end, but no other peer.
+- If we happen to find another known, but currently unconnected, peer P4, at A3/A4, why would we not be happy to keep that connection?
+
+So is C1 in fact desirable? The main benefit it brings is that we won't be making "pointless" connection attempts. Without C1, if there is just a single unconnected peer, and just a single unconnected address we know about, then we will keep trying to (re)connect there even when a) we find another peer there, to which we are already connected, and hence drop the new connection, or b) the address is one we will never be able to connect to, due to firewalls etc, but does in fact belong to another peer (and that's what the topology info told us).
 
 The current ConnectionMaker fails M2, S2, S4.
 
