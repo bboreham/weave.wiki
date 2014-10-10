@@ -2,7 +2,7 @@
 
 ### Making Weave work with ...
 
- * [Puppet](UseWithPuppet)
+ * [Puppet](https://github.com/hesco/hesco-weave)
 
 ### Coverage and discussion
 
