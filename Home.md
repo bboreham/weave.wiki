@@ -5,10 +5,19 @@
  * The discussion at launch on [Hacker News](https://news.ycombinator.com/item?id=8289786).
  * Forbes: [Weaving A Network Layer Into Docker](http://www.forbes.com/sites/benkepes/2014/09/09/weaving-a-network-layer-into-docker-weave-launches/)
  * InfoQ: [Zettio Releases Weave for Docker Networking](http://www.infoq.com/news/2014/09/zettio_releases_weave)
+ * Infoworld: [Weave project knits together networks for Docker containers](http://www.infoworld.com/article/2608941/application-virtualization/weave-project-knits-together-networks-for-docker-containers.html)
 
 #### Making Weave work with ...
 
  * [Puppet](https://github.com/hesco/hesco-weave)
+ * [Multicast](https://github.com/cazcade/weave-multicast-test)
+ * [Scalaris](https://github.com/abronan/scalaris-weave)
+ * [Virtual Machines](https://github.com/davedoesdev/fold)
+ * [Clocker orchestration](http://www.cloudsoftcorp.com/blog/2014/10/clocker-update-adding-sdn-support-weave-new-goodies/)
+
+#### Other Use Cases ...
+
+We are asking people if they would like to document their use of Weave on our [blog](http://weaveblog.com).  Please [get in touch](http://github.com/zettio/weave#contact-us)!  
 
 #### Technical notes
 
