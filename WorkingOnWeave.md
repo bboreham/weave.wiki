@@ -2,6 +2,15 @@
 
 Everyone has their own fork, and we use pull requests to keep as clean a history as possible in the main (zettio) repository.
 
+To set things up, add a remote for the main repo. I call mine 'upstream'.
+
+```bash
+$ git remote add upstream git@github.com:zettio/weave
+$ git remote set-url --push upstream NO_PUSH
+```
+
+The second line above is to prevent accidental pushes -- you can always reinstate the regular URL, for special circumstances.
+
 In practice this means:
  * work on feature branches in your own fork for all but the simplest most uncontroversial changes
  * before you start a feature branch, make sure the branch you're branching from (probably master) is up to date with the main repo; e.g.,
