@@ -12,6 +12,8 @@
  * [Puppet](https://github.com/hesco/hesco-weave)
  * [Multicast](https://github.com/cazcade/weave-multicast-test)
  * [Scalaris](https://github.com/abronan/scalaris-weave) and explanatory [blog post](http://www.abronan.com/using-weave-to-create-a-docker-container-network/)
+ * [Riak](http://www.slideshare.net/DuncanJohnstonWatt/2014-10-clocker-the-docker-cloud-maker)
+ * [Cassandra](http://weaveblog.com/2014/10/08/i-just-created-a-cassandra-cluster-that-spans-3-different-network-domains-by-using-2-simple-shell-commands-how-cool-is-that/)
  * [Virtual Machines](https://github.com/davedoesdev/fold)
  * [Clocker orchestration](http://www.cloudsoftcorp.com/blog/2014/10/clocker-update-adding-sdn-support-weave-new-goodies/)
  * [CoreOS](http://weaveblog.com/2014/10/28/running-a-weave-network-on-coreos/)
