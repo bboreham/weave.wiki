@@ -13,6 +13,10 @@ Other details:
 4. Main mode of use will be to claim IP addresses for new containers before they are running, i.e. we need to operate in a different way to that envisaged for DHCP-like protocols that are used by nodes already on the network
 5. Subnet configuration: Administrator should be able to set up multiple subnets for isolation and join containers to specific subnets.
 
+One from @yaronr in [issue #22](https://github.com/zettio/weave/issues/22): 
+- "The ability to lease IPs, CIDR ranges, and maybe even Strings with regex (server names?) and reclaim them"
+- "The specifications of this service also reflect on multi-tenancy capabilities, since I could envision multiple customers each with a different CIDR range, and these CIDR ranges are also an asset that needs proper administration"
+
 Non-functionals:
 - No centralised control
 - Scalability: The protocol should avoid significant performance degradation as the size of the network increases.
