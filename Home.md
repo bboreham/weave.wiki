@@ -25,4 +25,5 @@ We are asking people if they would like to document their use of Weave on our [b
 
 #### Technical notes
 
-[ConnectionMaker requirements](ConnectionMaker_requirements)
+- [IP allocation requirements](IP-allocation-requirements)
+- [ConnectionMaker requirements](ConnectionMaker_requirements)
