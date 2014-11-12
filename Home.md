@@ -18,6 +18,7 @@
  * [Virtual Machines](https://github.com/davedoesdev/fold)
  * [Clocker orchestration](http://www.cloudsoftcorp.com/blog/2014/10/clocker-update-adding-sdn-support-weave-new-goodies/)
  * [CoreOS](http://weaveblog.com/2014/10/28/running-a-weave-network-on-coreos/)
+ * [Kubernetes](http://weaveblog.com/2014/11/11/weave-for-kubernetes/)
 
 #### Other Use Cases ...
 
