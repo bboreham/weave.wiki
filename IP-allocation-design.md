@@ -31,6 +31,7 @@ Our approach is founded on the following ideas:
 [1] We expect gossipping to propagate information to all nodes
 eventually, provided the rate of topology change is below a certain
 threshold.
+
 [2] The messaging is async, with no delivery or ordering guarantees.
 
 ## CRDT
@@ -52,7 +53,7 @@ The CRDT does not need to be consistent, e.g. it is ok for it contain
 multiple entries containing the same reservations. Consequently we can
 gossip individual entries rather than the entire map.
 
-TODO figure out exactly what should be gossipped when; we need to
+*TODO* figure out exactly what should be gossipped when; we need to
 ensure that all entries get propagated everywhere eventually, with a
 propagation delay of no worse than log(number-of-nodes) and a per-node
 message rates and volumes being no worse than log(number-of-nodes).
@@ -81,7 +82,7 @@ Nodes are given an IP range when starting up. We assume that each node
 is given the same range, i.e. the range from which all nodes are meant
 to make their reservations.
 
-TODO deal with nodes being given different ranges and multiple ranges;
+*TODO* deal with nodes being given different ranges and multiple ranges;
 the effect should be that all ranges specified anywhere are used for
 reservations everywhere.
 
@@ -107,7 +108,8 @@ network of existing nodes which is presently unreachable. We could
 conceivably have two start-up modes for nodes; one which permits the
 above range grabbing, and another where we simply wait for a non-empty
 map. This mode selection could happen based on whether any IP ranges
-were specified on start-up. TODO work this out.
+were specified on start-up. *TODO* work this out.
+
 [2] Ordinarily nodes will always hold a reservation, i.e. once a node
 has managed to get hold of a reservation it is never going to give it
 away entirely. Therefore the situation of all node entries being empty
@@ -127,7 +129,7 @@ Failures:
   with lower ids - perhaps make the MSB of the id a time-stamp? Then
   the max delay is bounded by the clock difference.
 
-TODO We probably want to allow for a "node recovery mode", where a
+*TODO* We probably want to allow for a "node recovery mode", where a
 node rejoins the network after the IP allocator (and/or perhaps other
 parts of the weave infrastructure) has been restarted. A node could
 learn what IPs are locally allocated by inspecting the local
@@ -142,7 +144,7 @@ donation of some ranges. The criteria for selecting that node are:
 - closeness of available ranges to ours, so that we can reduce
   fragmentation by merging the new ranges with existing ones
 
-TODO: figure out what selection criteria we should use. This also has
+*TODO* figure out what selection criteria we should use. This also has
 an impact on what additional data about nodes we need to include in
 the CRDT, and the update frequency of that.
 
@@ -182,12 +184,12 @@ subsequent response is ignored. -> we've leaked some IPs. See below.
 - requester node unreachable
 --> we've leaked some IPs. See below.
 
-TODO: handle case where we run out of "next best nodes". Probably we
+*TODO* handle case where we run out of "next best nodes". Probably we
 should just sleep and try again, essentially waiting for either better
 luck next time (i.e. less message loss/delay), some node recovery /
 partition-healing, or a map update.
 
-TODO: might it be worth considering proactive donation, perhaps based
+*TODO* might it be worth considering proactive donation, perhaps based
 on gossiped "time until I run out of IPs based on current allocation
 rate"?
 
@@ -246,7 +248,7 @@ overlapping range. As long as the nodes haven't actually handed out
 the same IP then everything is fine. And if there is a genuine
 conflict then we could pause or kill one of the offending containers.
 
-TODO: Could we end up in a situation where a reservation for a
+*TODO* Could we end up in a situation where a reservation for a
 particular range moves rapidly between nodes, with none of the
 ownership claims ever making it to the buddy node of that range, thus
 resulting in that buddy node reclaiming the range in error?  Seems
@@ -272,7 +274,7 @@ has been declared dead. A partition rejoin is one scenario where that
 can happen. We can detect that at least - the node will be receiving a
 map update with a tombstone for itself.
 
-TODO We may want some way of garbage collecting tombstones.
+*TODO* We may want some way of garbage collecting tombstones.
 
 
 ### Can we do better?...
