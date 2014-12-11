@@ -22,9 +22,10 @@
 
 #### Other Use Cases ...
 
-We are asking people if they would like to document their use of Weave on our [blog](http://weaveblog.com).  Please [get in touch](http://github.com/zettio/weave#contact-us)!  
+We are asking people if they would like to document their use of Weave on our [blog](http://weaveblog.com).  Please [get in touch](http://github.com/zettio/weave#contact-us)!
 
 #### Technical notes
 
 - [IP allocation requirements](IP-allocation-requirements)
+- [IP allocation design](IP-allocation-design)
 - [ConnectionMaker requirements](ConnectionMaker_requirements)
