@@ -150,7 +150,11 @@ network of existing nodes which is presently unreachable. We could
 conceivably have two start-up modes for nodes; one which permits the
 above range grabbing, and another where we simply wait for a non-empty
 map. This mode selection could happen based on whether any IP ranges
-were specified on start-up. *TODO* work this out.
+were specified on start-up. However, one issue here is that weave
+backs off connection re-establishment quite aggressively, so a node
+that starts up and cannot establish any outbound connections due to
+firewalls, may have to wait a very long time for inbound connections
+to occur. *TODO* work this out.
 
 [2] Ordinarily nodes will always hold some reservations, i.e. once a
 node has managed to get hold of some reservations it is never going to
