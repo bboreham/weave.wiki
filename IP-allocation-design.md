@@ -144,7 +144,7 @@ setting its map entry to reservation(s) covering the entire range.
 
 [1] This time can be quite short; it needs to be just long enough for
 any alive nodes to gossip their state. Unless we want to cater for
-situations where a partition has occurred and all no nodes on our side
+situations where a partition has occurred and all nodes on our side
 were subsequently stopped, or we are trying to add a new node to a
 network of existing nodes which is presently unreachable. We could
 conceivably have two start-up modes for nodes; one which permits the
