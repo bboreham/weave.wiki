@@ -88,7 +88,7 @@ also ensures that an IP cannot be its own heir).
 
 For the simple reservation representation of segments on a ring, we
 can define the heir to be the predecessor. This satisfies the above
-criteria; he proof is left as an exercise to the reader.
+criteria; the proof is left as an exercise to the reader.
 
 We can extend the heir relationship from individual IP addresses to
 reservations, by defining it as the predecessor relationship on ring

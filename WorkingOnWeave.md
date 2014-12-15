@@ -42,7 +42,7 @@ You will need a local `gh-pages` branch (due to the way the script is written); 
 
 ```sh
 git fetch upstream gh-pages
-git checkout -b gh-pages --track upstream/gh-pages
+git branch --track gh-pages zettio/gh-pages
 ```
 
 Thereafter, use the scripts `./bin/merge-into-gh-pages` and `./bin/publish-gh-pages` after merging a pull request; don't do anything "manually" in the gh-pages branch.

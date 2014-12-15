@@ -1,5 +1,8 @@
 # Weave, the Docker network
 
+Please note the primary documentation for Weave products starts with the [README](https://github.com/zettio/weave/blob/master/README.md), then carries on [here](http://zettio.github.io/weave/).
+Having documentation in the main repo makes it easier to discuss and accept updates via PR.  
+
 #### Coverage and discussion
 
  * The discussion at launch on [Hacker News](https://news.ycombinator.com/item?id=8289786).
