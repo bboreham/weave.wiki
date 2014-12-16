@@ -247,6 +247,45 @@ partition-healing, or a map update.
 on gossiped "time until I run out of IPs based on current allocation
 rate"?
 
+## claiming a specific IP
+
+In some scenarios, such as recovery, a node may want to claim specific
+IPs. For every such IP, one of the following is the case:
+
+1. the IP is contained in a reservation held by this node
+2. the IP is contained in a reservation held by another node
+3. the IP is not contained in any reservation, i.e. it is a
+   potentially leaked IP.
+
+For (3), the node waits until the IP has been reclaimed, after which
+we are in (1) and (2).
+
+For (1), there is nothing we need to do.
+
+For (2), we talk to the other node in a protocol similar to
+reservation. The request contains all the IPs we want to claim. The
+response contains a list of reservations containing one or more of the
+given IPs.
+
+If the returned list is empty, the accompanying map update will show
+the target node holding no reservations containing any of the IPs we
+want to claim. We repeat the process, talking to another node this
+time. Ultimately, we either manage to get reservations for all IPs, or
+we run out of nodes to talk to, i.e. we are left with some IPs we want
+to claim that are not contained in any reservation. See (3)
+above. Rinse, repeat.
+
+*TODO* what if it the IP is already *allocated*? In the protocol, the
+node we are asking could tell us that. The question is what we do
+about it. We could use the same process as for dealing with
+"reservations reclaimed too early" below. Which begs the questions
+whether instead of all the protocol above, the node should simply
+assert that it holds reservations for the IPs it wants to claim, and
+then we let the "reservations reclaimed too early" logic sort out any
+clashes. This has one other advantage: claiming an IP would no longer
+require synchronous interactions with other nodes, delays due to
+waiting for map updates, etc.
+
 ## node shutdown
 
 We could have no node shutdown protocol at all and instead handle this
