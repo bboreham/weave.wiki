@@ -59,18 +59,18 @@ To prepare a release, you need to
 
  - choose a version number, e.g., `0.7.1` (call it <var>$version</var>)
  - make a changelog entry for the new version, at the top of the file, and commit it
- - tag the repo at that point with v$version (e.g., `git tag -a v0.7.1`)
+ - tag the repo at that point with v<var>$version</var> (e.g., `git tag -a v0.7.1`)
 
 You can now do
 
     ./bin/release build
 
-which will clone the repo into ./releases/v0.7.1 and build the images. It also injects version strings into the executables and script so they can be recognised.
+which will clone the repo into ./releases/v<var>$version</var>/ and build the images. It also injects version strings into the executables and script so they can be recognised.
 
 To publish a release, you need to
 
  - move the tag `latest_release` to the same commit as the version tag; e.g., `git tag -af latest_release v0.7.1`
- - push both the tags to the upstream repo `git push -f git@github.com:zettio/weave latest_release v0.7.1`
+ - push both the tags to the upstream repo; e.g., `git push -f git@github.com:zettio/weave latest_release v0.7.1`
 
 You can now publish the release with
 
