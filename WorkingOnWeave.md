@@ -53,7 +53,7 @@ The merge into gh-pages should happen when a PR is merged, though it is only str
 
 ## Releases
 
-The script `./bin/release` is used for releasing the weave distributables. This amounts to creating a GitHub release and uploading the script to it, and pushing new images to DockerHub. The script looks for the most recent tag matching `v*` to see what it should build.
+The script `./bin/release` is used for releasing the weave distributables. This amounts to pushing new images to DockerHub, and creating a GitHub release and uploading the script to it. The release script looks for the most recent tag matching `v*` to see what it should build.
 
 To prepare a release, you need to
 
@@ -76,7 +76,7 @@ You can now publish the release with
 
     ./bin/release publish
 
-which will do some sanity checks (like making sure there's not already a release for that version), create the GitHub release, and push the docker images.
+which will do some sanity checks (like making sure there's not already a release for that version),  push the docker images, and create the GitHub release.
 
 ### Trouble
 
