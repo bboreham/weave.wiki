@@ -50,3 +50,38 @@ Thereafter, use the scripts `./bin/merge-into-gh-pages` and `./bin/publish-gh-pa
 The github pages site lives in the subdirectory `site/`, and you can update documentation there. It won't appear on the site, however, until changes have been merged into gh-pages and pushed to the main repo. Since these steps need to be done with quite specific options and arguments, there is a script for each: `./bin/merge-into-gh-pages` and `./bin/publish-gh-pages` respectively.
 
 The merge into gh-pages should happen when a PR is merged, though it is only strictly necessary if files in site/ have changed. In principle this could be done automatically, but we're doing it manually for now.
+
+## Releases
+
+The script `./bin/release` is used for releasing the weave distributables. This amounts to creating a GitHub release and uploading the script to it, and pushing new images to DockerHub. The script looks for the most recent tag matching `v*` to see what it should build.
+
+To prepare a release, you need to
+
+ - choose a version number, e.g., `0.7.1` (call it <var>$version</var>)
+ - make a changelog entry for the new version, at the top of the file, and commit it
+ - tag the repo at that point with v$version (e.g., `git tag -a v0.7.1`)
+
+You can now do
+
+    ./bin/release build
+
+which will clone the repo into ./releases/v0.7.1 and build the images. It also injects version strings into the executables and script so they can be recognised.
+
+To publish a release, you need to
+
+ - move the tag `latest_release` to the same commit as the version tag; e.g., `git tag -af latest_release v0.7.1`
+ - push both the tags to the upstream repo `git push -f git@github.com:zettio/weave latest_release v0.7.1`
+
+You can now publish the release with
+
+    ./bin/release publish
+
+which will do some sanity checks (like making sure there's not already a release for that version), create the GitHub release, and push the docker images.
+
+### Trouble
+
+There's a few things that can go wrong.
+
+ * If the build is wonky, e.g., the tests don't pass, you can delete the directory in `./releases/`, fix whatever it is, move the version tag (which should still be only local) and have another go.
+ * If the DockerHub pushes fail (which sadly seems to happen a lot), you can just run `./bin/release publish` again.
+ * If it turns out you released the wrong thing, you can delete the release on github and start again; it's the only thing that has to be manually deleted.
