@@ -45,3 +45,5 @@ These things have been created or changed:
  * DockerHub images
 
 Of these, you really only need to care about the GitHub release, and only if you want to test with the same tag again. The easiest thing to do to clean up is just to go to `https://github.com/$GITHUB_USER/weave/releases", follow the link to the test release, and delete it.
+
+Tags you can delete in much the same place (tags tab), and locally with `git tag -d $tag`. DockerHub images can be deleted through the DockerHub site, if you care enough.
