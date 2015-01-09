@@ -70,7 +70,7 @@ which will clone the repo into ./releases/v<var>$version</var>/ and build the im
 To publish a release, in the ./releases/v<var>$version</var>/ dir you need to
 
  - move the tag `latest_release` to the same commit as the version tag; e.g., `git tag -af latest_release v0.7.1`
- - push both the tags to the upstream repo; e.g., `git push -f git@github.com:zettio/weave latest_release v0.7.1`
+ - push both the tags to the upstream repo; e.g., `git push -f git@github.com:zettio/weave latest_release v0.7.1` (**NB** if you're testing the release process, remember to push to your own github repo)
 
 You can now publish the release with
 
