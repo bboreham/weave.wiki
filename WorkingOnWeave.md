@@ -51,6 +51,26 @@ The github pages site lives in the subdirectory `site/`, and you can update docu
 
 The merge into gh-pages should happen when a PR is merged, though it is only strictly necessary if files in site/ have changed. In principle this could be done automatically, but we're doing it manually for now.
 
+### Looking at doc changes locally
+
+Install Jekyll as described here (use the "bundle method"):
+https://help.github.com/articles/using-jekyll-with-pages/#installing-jekyll
+
+This amounts to:
+
+    site$ gem install bundler
+    site$ cat >> Gemfile
+    source 'https://rubygems.org'
+    gem 'github-pages'
+    ^D
+    site$ bundle install
+
+Now you can see the site on http://localhost:4000/ by running
+
+    site$ bundle exec jekyll serve
+
+Be aware that some links may go to the public site, so watch the address bar.
+
 ## Releases
 
 The script `./bin/release` is used for releasing the weave distributables. This amounts to pushing new images to DockerHub, and creating a GitHub release and uploading the script to it. The release script looks for the most recent tag matching `v*` to see what it should build.
