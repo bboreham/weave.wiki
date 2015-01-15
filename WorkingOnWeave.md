@@ -67,6 +67,8 @@ This amounts to:
 
 It may fail on compiling "redcarpet"; if so, you probably need the `ruby-dev` package (`ruby-devel` on Fedora).
 
+You may also need to install a JavaScript engine, e.g. Node.js.
+
 Now you can see the site on http://localhost:4000/ by running
 
     site$ bundle exec jekyll serve
