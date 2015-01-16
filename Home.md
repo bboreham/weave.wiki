@@ -24,6 +24,10 @@ Having documentation in the main repo makes it easier to discuss and accept upda
  * [Kubernetes](http://weaveblog.com/2014/11/11/weave-for-kubernetes/)
  * [Crate](http://weaveblog.com/2015/01/07/crate-with-docker-weave/)
 
+#### What our users say about Weave
+
+[David Lauzon, ÉTS](http://www.slideshare.net/davidonlaptop/bdm32-adam-cloud-part-2-43514904/55)
+
 #### Other Use Cases ...
 
 We are asking people if they would like to document their use of Weave on our [blog](http://weaveblog.com).  Please [get in touch](http://github.com/zettio/weave#contact-us)!
